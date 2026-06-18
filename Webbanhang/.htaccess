@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /
+
+# Bỏ qua nếu đang truy cập trực tiếp file index
+RewriteRule ^api/index\.php$ - [L]
+RewriteRule ^index\.php$ - [L]
+
+# Đảm bảo các request bắt đầu bằng /api/ được chuyển tới api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Xử lý MVC cũ
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
